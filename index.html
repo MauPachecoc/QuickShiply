@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>QuickShiply</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body{
+      margin:0;
+      font-family:Arial;
+      background:#0f172a;
+      color:white;
+    }
+
+    /* NAV PRO */
+.nav{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:15px 40px;
+  background:#020617; /* más sólido y elegante */
+  backdrop-filter:blur(10px);
+}
+
+/* LOGO */
+.logo{
+  display:flex;
+  align-items:center;
+}
+
+.logo-img{
+  width:60px;
+  height:60px;
+  object-fit:contain;
+}
+
+/* CENTRO (links) */
+.nav a{
+  position:relative;
+  margin:0 20px;
+  cursor:pointer;
+  font-size:16px;
+  opacity:.85;
+  transition:.3s;
+}
+
+/* EFECTO HOVER PRO */
+.nav a::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:-5px;
+  width:0%;
+  height:2px;
+  background:#60a5fa;
+  transition:.3s;
+}
+
+.nav a:hover{
+  opacity:1;
+}
+
+.nav a:hover::after{
+  width:100%;
+}
+
+/* BOTÓN */
+.nav button{
+  padding:10px 18px;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+  background:white;
+  color:#111;
+  font-weight:bold;
+  transition:.3s;
+}
+
+.nav button:hover{
+  transform:translateY(-2px);
+}
+
+/* HERO FULL PRO */
+.hero{
+  position:relative;
+  width:100%;
+  height:100vh;
+  overflow:hidden;
+}
+
+/* IMAGEN DE FONDO */
+.hero-bg{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  opacity:0.4; /* 🔥 transparencia */
+  z-index:1;
+}
+
+/* OVERLAY OSCURO (opcional pero recomendado) */
+.hero::after{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.5);
+  z-index:2;
+}
+
+/* CONTENIDO CENTRADO */
+.hero-content{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+
+  z-index:3;
+  padding:20px;
+}
+
+.hero-content h1{
+  font-size:52px;
+  max-width:700px;
+}
+
+.hero-content p{
+  margin-top:10px;
+  font-size:18px;
+  opacity:.9;
+}
+
+.hero-content button{
+  margin-top:25px;
+  padding:15px 30px;
+  border:none;
+  border-radius:12px;
+  font-size:16px;
+  cursor:pointer;
+  background:white;
+  color:#111;
+  font-weight:bold;
+  transition:.3s;
+}
+
+.hero-content button:hover{
+  transform:translateY(-3px);
+}
+
+/* FONDO ANIMADO */
+.hero::before{
+  content:"";
+  position:absolute;
+  width:200%;
+  height:200%;
+  background:radial-gradient(circle, rgba(255,255,255,0.08) 1px, transparent 1px);
+  background-size:40px 40px;
+  animation:moveBg 20s linear infinite;
+}
+
+
+
+
+/* ANIMACIÓN FONDO */
+@keyframes moveBg{
+  0%{ transform:translate(0,0); }
+  100%{ transform:translate(-200px,-200px); }
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .hero{
+    flex-direction:column;
+    height:auto;
+    padding:60px 20px;
+  }
+}
+
+
+    /* SECCIONES */
+    .section{
+      padding:60px 20px;
+      text-align:center;
+      background:#111827;
+    }
+
+/* OVERLAY LOGIN PRO */
+#login{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.6);
+  backdrop-filter:blur(8px);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:9999; /* 🔥 CLAVE: encima de TODO */
+}
+
+/* CAJA LOGIN PRO */
+.login-box{
+  position:relative;
+  background:linear-gradient(145deg,#ffffff,#e5e7eb);
+  color:#111;
+  padding:40px 30px;
+  border-radius:20px;
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+  width:320px;
+
+  box-shadow:
+    0 30px 80px rgba(0,0,0,.5);
+
+  animation:fadeInScale .3s ease;
+}
+
+/* INPUTS */
+.login-box input{
+  padding:12px;
+  border-radius:10px;
+  border:1px solid #ccc;
+  outline:none;
+  font-size:14px;
+}
+
+/* BOTÓN */
+.login-box button{
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  background:#111827;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.login-box button:hover{
+  transform:translateY(-2px);
+  background:#1f2937;
+}
+
+/* BOTÓN CERRAR (X) */
+.close-btn{
+  position:absolute;
+  top:10px;
+  right:15px;
+  font-size:20px;
+  cursor:pointer;
+  color:#555;
+  transition:.3s;
+}
+
+.close-btn:hover{
+  color:#000;
+  transform:scale(1.2);
+}
+
+/* ANIMACIÓN */
+@keyframes fadeInScale{
+  from{
+    opacity:0;
+    transform:scale(.9);
+  }
+  to{
+    opacity:1;
+    transform:scale(1);
+  }
+}
+    .logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:0;
+}
+
+.logo-img{
+  width:60px;
+  height:60px;
+  object-fit:contain;
+}
+
+/* CONTENEDOR */
+.plans-wrapper{
+    max-width:1400px;
+    margin:auto;
+    padding:40px 20px;
+}
+
+/* LOS 3 EN UNA SOLA FILA */
+.plans-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:25px;
+    margin-top:40px;
+    align-items:stretch;
+}
+
+/* MISMO TAMAÑO */
+.plan-card{
+    min-height:620px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+
+    background:linear-gradient(145deg,#1e293b,#111827);
+    padding:30px;
+    border-radius:22px;
+
+    box-shadow:
+      0 15px 30px rgba(0,0,0,.45),
+      inset 0 1px 0 rgba(255,255,255,.05);
+
+    transform:perspective(1000px) rotateX(4deg);
+    transition:.35s ease;
+    position:relative;
+    border:1px solid rgba(255,255,255,.06);
+}
+
+/* HOVER */
+.plan-card:hover{
+    transform:perspective(1000px) rotateX(0deg) translateY(-10px);
+}
+
+/* PREMIUM */
+.active-plan{
+    background:linear-gradient(145deg,#2563eb,#1d4ed8);
+}
+
+/* BOTÓN ABAJO */
+.plan-button{
+    margin-top:auto;
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+/* RESPONSIVO */
+@media(max-width:1100px){
+   .plans-grid{
+      grid-template-columns:1fr;
+   }
+
+   .plan-card{
+      min-height:auto;
+   }
+}
+/* ABOUT MODERNO */
+.about-section{
+  background:#0f172a;
+  padding:80px 20px;
+}
+.about-left{
+  padding-right:20px;
+}
+
+.about-right{
+  padding-left:20px;
+}
+.about-left h2,
+.about-right h2{
+  margin-bottom:20px;
+}
+.about-container::after{
+  content:"";
+  position:absolute;
+  top:10%;
+  bottom:10%;
+  left:50%;
+  width:1px;
+
+  background:linear-gradient(
+    to bottom,
+    transparent,
+    rgba(255,255,255,0.15),
+    transparent
+  );
+}
+.about-left,
+.about-right{
+  flex:1;
+  display:flex;
+  justify-content:center;   /* 🔥 centra vertical */
+}
+
+.about-col{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;   /* 🔥 centra contenido */
+  gap:25px;
+  width:100%;
+}
+.about-container{
+  max-width:1700px;
+  width:90%;
+  margin:auto;
+  display:flex;
+  gap:200px;
+  align-items:stretch; /* 🔥 CLAVE */
+}
+.about-left,
+.about-right{
+  gap:0px;
+}
+.about-item{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.about-left,
+.about-right{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+/* IZQUIERDA */
+.about-left{
+  flex:1;
+  display:flex;
+  justify-content:center;
+}
+
+.about-left img{
+  width:100%;
+  max-width:350px;
+  border-radius:20px;
+  box-shadow:0 20px 40px rgba(0,0,0,.5);
+}
+
+/* DERECHA */
+.about-right{
+  flex:1;
+  text-align:left;
+}
+
+.about-right h2{
+  font-size:32px;
+  margin-bottom:30px;
+}
+
+/* BLOQUES */
+.about-item{
+  margin-bottom:25px;
+  padding:20px;
+  border-radius:15px;
+  background:linear-gradient(145deg,#1e293b,#111827);
+  border:1px solid rgba(255,255,255,.05);
+  transition:.3s;
+}
+
+.about-item:hover{
+  transform:translateY(-5px);
+}
+
+.about-item h3{
+  margin-bottom:10px;
+  color:#60a5fa;
+}
+.about-text-box{
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+
+.about-text-box .about-item{
+  background:linear-gradient(145deg,#1e293b,#111827);
+  padding:25px;
+  border-radius:18px;
+  border:1px solid rgba(255,255,255,.05);
+  box-shadow:0 10px 30px rgba(0,0,0,.4);
+  transition:.3s;
+}
+
+.about-text-box .about-item:hover{
+  transform:translateY(-6px);
+}
+
+.about-text-box h3{
+  margin-bottom:10px;
+  color:#60a5fa;
+}
+.about-title-left{
+  font-size:28px;
+  margin-bottom:20px;
+  text-align:left;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .about-container{
+    flex-direction:column;
+    text-align:center;
+  }
+
+  .about-right{
+    text-align:center;
+  }
+}
+/* CONTENEDOR */
+.faq-widget{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  z-index:9999;
+}
+
+.faq-avatar{
+  width:70px;
+  height:70px;
+  border-radius:50%;
+  overflow:hidden;
+
+  background:#ffffff;        /* 🔥 fondo blanco */
+     /* 🔥 borde negro */
+
+  cursor:pointer;
+  transition:.3s;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.faq-avatar img{
+  width:130%;
+  height:130%;
+  object-fit:contain;
+}
+
+
+.faq-avatar:hover{
+  transform:scale(1.1);
+}
+
+/* CAJA FAQ */
+.faq-box{
+  position:absolute;
+  bottom:90px;
+  right:0;
+  width:260px;
+  background:white;
+  color:black;
+  border-radius:15px;
+  padding:15px;
+  box-shadow:0 20px 50px rgba(0,0,0,.4);
+  display:none;
+  animation:fadeIn .3s ease;
+}
+
+/* ITEMS */
+.faq-item{
+  margin-top:10px;
+  font-size:13px;
+}
+
+.faq-item span{
+  opacity:.7;
+}
+
+/* BOTÓN CERRAR */
+.faq-close{
+  position:absolute;
+  top:8px;
+  right:10px;
+  cursor:pointer;
+  font-size:18px;
+}
+
+/* ANIMACIÓN */
+@keyframes fadeIn{
+  from{
+    opacity:0;
+    transform:translateY(10px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+/* RESPUESTAS OCULTAS */
+.faq-answer{
+  max-height:0;
+  overflow:hidden;
+  transition:.3s;
+  font-size:13px;
+  opacity:.7;
+}
+
+/* ACTIVA */
+.faq-item.active .faq-answer{
+  max-height:100px;
+  margin-top:5px;
+}
+
+/* PREGUNTA */
+.faq-question{
+  cursor:pointer;
+  font-weight:bold;
+  padding:8px 0;
+  border-bottom:1px solid #ddd;
+  transition:.2s;
+}
+
+.faq-question:hover{
+  color:#2563eb;
+}
+.faq-box h4{
+  margin-bottom:10px;
+  color:#111827;
+}
+
+.faq-item{
+  border-radius:8px;
+  padding:5px;
+}
+
+  </style>
+</head>
+<!-- FAQ INTERACTIVO -->
+<div class="faq-widget">
+
+  <!-- ICONO (TU IMAGEN) -->
+  <div class="faq-avatar" id="faqAvatar">
+    <img src="interrogacion.png" alt="faq">
+  </div>
+
+  <!-- CAJA -->
+  <div class="faq-box" id="faqBox">
+
+    <span class="faq-close" onclick="cerrarFAQ()">×</span>
+
+    <h4>¿Tienes dudas?</h4>
+
+    <div class="faq-item">
+      <div class="faq-question">¿Cómo optimizo mi ruta?</div>
+      <div class="faq-answer">Agrega tus paradas y presiona "Optimizar ruta".</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">¿Funciona en tiempo real?</div>
+      <div class="faq-answer">Sí, calcula rutas eficientes al instante.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">¿Puedo usar Google Maps?</div>
+      <div class="faq-answer">Sí, puedes abrir la ruta directamente.</div>
+    </div>
+
+  </div>
+</div>
+
+<body>
+
+<!-- NAV -->
+<div class="nav">
+  <h2 class="logo">
+  <img src="logo.png" class="logo-img">
+</h2>
+    <a onclick="scrollToSection('about')">Misión</a>
+    <a onclick="scrollToSection('about')">¿Quiénes somos?</a>
+    <a onclick="scrollToSection('contact')">Contacto</a>
+    <a onclick="scrollToSection('plans')">Planes</a>
+    <button onclick="mostrarLogin()">Iniciar sesión</button>
+  </div>
+</div>
+
+<div class="hero">
+
+  <img src="envio.png" class="hero-bg">
+
+  <div class="hero-content">
+    <h1>Optimiza tus rutas como un profesional</h1>
+    <p>Menos tiempo, menos gasolina, más entregas</p>
+    <button onclick="mostrarLogin()">Comenzar</button>
+  </div>
+
+
+</div>
+<div id="about" class="about-section">
+
+  <div class="about-container">
+
+    <div class="about-left about-text-box">
+      <div class="about-col">
+  <h2 class="about-title-left">Misión, Visión y Valores</h2>
+
+  <div id="about" class="about-item">
+    <h3>🎯 Misión</h3>
+    <p>
+      Maximizar la rentabilidad y el ahorro de tiempo de los operarios logísticos
+      mediante rutas inteligentes y herramientas de gestión diseñadas para superar
+      los retos de la logística urbana.
+    </p>
+  </div>
+
+  <div class="about-item">
+    <h3>🚀 Visión</h3>
+    <p>
+      Liderar el mercado de soluciones tecnológicas para logística móvil, siendo
+      reconocidos por nuestra capacidad de transformar la intuición en decisiones
+      basadas en datos.
+    </p>
+  </div>
+
+  <div class="about-item">
+    <h3>💡 Valores</h3>
+    <p>
+      <strong>Precisión:</strong> Rutas optimizadas que garantizan entregas puntuales.<br>
+      <strong>Integridad:</strong> Transparencia y confianza en cada interacción.<br>
+      <strong>Excelencia:</strong> Superar los estándares en cada kilómetro recorrido.
+    </p>
+  </div>
+
+</div>
+</div>
+    <!-- DERECHA (INFO) -->
+    <div class="about-right">
+<div class="about-col">
+      <h2>¿Quiénes somos?</h2>
+
+      <div class="about-item">
+        <h3>🚀 Nuestro propósito</h3>
+        <p>
+          QuickShiply nace con el objetivo de optimizar rutas de entrega
+          mediante tecnología inteligente, reduciendo costos, tiempo y esfuerzo.
+        </p>
+      </div>
+
+      <div class="about-item">
+        <h3>🌎 Innovación</h3>
+        <p>
+          Implementamos algoritmos avanzados que permiten calcular rutas eficientes.
+        </p>
+      </div>
+
+      <div class="about-item">
+        <h3>📦 Enfoque logístico</h3>
+        <p>
+          Diseñado para repartidores y empresas que buscan mejorar su productividad.
+        </p>
+        
+      </div>
+
+    </div>
+
+  </div>
+</div>
+</div>
+<!-- CONTACT -->
+<div id="contact" class="section">
+  <h2>Contacto</h2>
+  <p>📧 contacto@quickshiply.com</p>
+  <p>📞 +52 999 000 0000</p>
+</div>
+
+<!-- MEJORA TU PLAN -->
+<div id="plans" class="section">
+
+  <div class="plans-wrapper">
+
+    <h2>Mejora tu plan</h2>
+    <p class="plans-sub">Más potencia para tus rutas y entregas.</p>
+
+    <div class="plans-grid">
+
+      <!-- GRATIS -->
+      <div class="plan-card">
+        <h3>Gratis</h3>
+        <div class="plan-price">$0</div>
+        <p class="plan-text">Ideal para comenzar</p>
+
+        <ul>
+          <li>✓ 5 rutas al día</li>
+          <li>✓ Optimización básica</li>
+          <li>✓ Hasta 3 paradas</li>
+          <li>✓ Soporte estándar</li>
+        </ul>
+
+        <button class="plan-button">Plan actual</button>
+      </div>
+
+      <!-- PREMIUM -->
+      <div class="plan-card active-plan">
+        <div class="recommended">RECOMENDADO</div>
+
+        <h3>Premium</h3>
+        <div class="plan-price">$200 <span>/mes</span></div>
+        <p class="plan-text">Para repartidores y negocios</p>
+
+        <ul>
+          <li>✓ Rutas ilimitadas</li>
+          <li>✓ IA avanzada</li>
+          <li>✓ Paradas ilimitadas</li>
+          <li>✓ Menor consumo gasolina</li>
+          <li>✓ Estadísticas completas</li>
+          <li>✓ Soporte prioritario</li>
+          <li>✓ Nuevas funciones primero</li>
+        </ul>
+
+        <button class="plan-button premium-btn">Actualizar plan</button>
+      </div>
+
+      <!-- EMPRESARIAL -->
+      <div class="plan-card">
+        <h3>Empresarial</h3>
+        <div class="plan-price">$499 <span>/mes</span></div>
+        <p class="plan-text">Equipos y flotillas</p>
+
+        <ul>
+          <li>✓ Todo Premium</li>
+          <li>✓ Usuarios múltiples</li>
+          <li>✓ Reportes avanzados</li>
+          <li>✓ Panel administrativo</li>
+          <li>✓ Atención dedicada</li>
+        </ul>
+
+        <button class="plan-button">Elegir plan</button>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+<!-- LOGIN -->
+<div id="login">
+  <div class="login-box">
+
+    <!-- BOTÓN CERRAR -->
+    <span class="close-btn" onclick="cerrarLogin()">×</span>
+
+    <h3>Iniciar sesión</h3>
+
+    <input id="user" placeholder="Usuario">
+    <input id="pass" type="password" placeholder="Contraseña">
+
+    <button onclick="login()">Entrar</button>
+
+  </div>
+</div>
+
+<script>
+function mostrarLogin(){
+  document.getElementById("login").style.display="flex";
+}
+
+function login(){
+  const u = user.value;
+  const p = pass.value;
+
+  if(u==="admin" && p==="1234"){
+    window.location.href = "app.html"; // 🔥 abre tu app real
+  }else{
+    alert("Datos incorrectos");
+  }
+}
+
+function scrollToSection(id){
+  document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+
+function mostrarLogin(){
+  document.getElementById("login").style.display="flex";
+}
+
+function login(){
+  const u = user.value;
+  const p = pass.value;
+
+  if(u==="admin" && p==="1234"){
+    window.location.href = "app.html";
+  }else{
+    alert("Datos incorrectos");
+  }
+}
+
+function scrollToSection(id){
+  document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+
+/* 🔥 AGREGAR DESDE AQUÍ */
+
+/* CERRAR CON X */
+function cerrarLogin(){
+  document.getElementById("login").style.display="none";
+}
+
+/* CERRAR HACIENDO CLICK AFUERA */
+window.onclick = function(e){
+  const login = document.getElementById("login");
+  if(e.target === login){
+    cerrarLogin();
+  }
+}
+const avatar = document.getElementById("faqAvatar");
+const box = document.getElementById("faqBox");
+
+let fijado = false;
+
+/* HOVER (mostrar temporal) */
+avatar.addEventListener("mouseenter", () => {
+  if(!fijado){
+    box.style.display = "block";
+  }
+});
+
+/* SALIR (ocultar si no está fijado) */
+avatar.addEventListener("mouseleave", () => {
+  if(!fijado){
+    box.style.display = "none";
+  }
+});
+
+/* CLICK (fijar abierto) */
+avatar.addEventListener("click", () => {
+  fijado = true;
+  box.style.display = "block";
+});
+
+/* CERRAR */
+function cerrarFAQ(){
+  fijado = false;
+  box.style.display = "none";
+}
+
+/* CLICK FUERA */
+window.addEventListener("click", (e)=>{
+  if(!box.contains(e.target) && !avatar.contains(e.target)){
+    cerrarFAQ();
+  }
+});
+
+const preguntas = document.querySelectorAll(".faq-question");
+
+preguntas.forEach(p => {
+  p.addEventListener("click", () => {
+
+    const item = p.parentElement;
+
+    // cerrar todos
+    document.querySelectorAll(".faq-item").forEach(i => {
+      if(i !== item){
+        i.classList.remove("active");
+      }
+    });
+
+    // toggle actual
+    item.classList.toggle("active");
+  });
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuickShiply - Optimizador de Rutas</title>
+  
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- SIDEBAR PRINCIPAL -->
+  <div class="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+  <img src="logo.png" class="logo-img">
+  <span>QuickShiply</span>
+</div>
+      <div class="badge">OPTIMIZADOR IA</div>
+    </div>
+
+    <!-- CONTENEDOR CON SCROLL -->
+    <div class="sidebar-content">
+      <!-- SECCIÓN PUNTO DE INICIO -->
+      <div class="section-start">
+        <div class="section-title">
+          <i class="fas fa-flag-checkered"></i>
+          <span>PUNTO DE PARTIDA</span>
+        </div>
+        
+        <div class="start-point-display" id="startPointDisplay">
+          <div class="start-placeholder" id="startPlaceholder">
+            <i class="fas fa-map-pin"></i>
+            <span>No seleccionado</span>
+          </div>
+          <div class="start-info" id="startInfo" style="display: none;">
+            <i class="fas fa-circle" style="color: #27ae60; font-size: 12px;"></i>
+            <span id="startAddress"></span>
+            <button class="btn-icon" onclick="cambiarInicio()">
+              <i class="fas fa-pen"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="search-box" id="startSearchBox">
+          <i class="fas fa-search search-icon"></i>
+          <input type="text" id="startInput" placeholder="¿Dónde comienzas?" autocomplete="off">
+          <button class="btn-location" onclick="usarUbicacionComoInicio()" title="Usar mi ubicación">
+            <i class="fas fa-location-dot"></i>
+          </button>
+        </div>
+        
+        <div id="startSuggestions" class="suggestions"></div>
+      </div>
+
+      <!-- SECCIÓN PARADAS -->
+      <div class="section-stops">
+        <div class="section-title">
+          <i class="fas fa-list-check"></i>
+          <span>PARADAS A VISITAR</span>
+          <span class="counter" id="stopCounter">0</span>
+        </div>
+
+        <div class="search-box">
+          <i class="fas fa-search search-icon"></i>
+          <input type="text" id="stopInput" placeholder="Añadir dirección..." autocomplete="off">
+          <button class="btn-add" onclick="agregarParada()">
+            <i class="fas fa-plus"></i>
+          </button>
+        </div>
+        
+        <div id="stopSuggestions" class="suggestions"></div>
+
+        <!-- LISTA DE PARADAS ORDENABLE -->
+        <div class="stops-container">
+          <div class="stops-header">
+            <span>Orden de visita</span>
+            <span class="drag-hint">
+              <i class="fas fa-grip-vertical"></i> Arrastra para reordenar
+            </span>
+          </div>
+          
+          <ul id="stopsList" class="stops-list"></ul>
+          
+          <div class="stops-footer">
+            <button class="btn-optimize" onclick="optimizarTodasLasParadas()">
+              <i class="fas fa-brain"></i>
+              Optimizar ruta
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECCIÓN DE ACCIONES (SIEMPRE VISIBLE) -->
+    <div class="section-actions">
+      <button class="btn-primary" onclick="calcularRutaCompleta()">
+        <i class="fas fa-map-marked-alt"></i>
+        Calcular ruta
+      </button>
+      
+      <button class="btn-secondary" onclick="generarLinkGoogleMaps()">
+        <i class="fab fa-google"></i>
+        Abrir en Google Maps
+      </button>
+      
+      <button class="btn-outline" onclick="limpiarTodo()">
+        <i class="fas fa-trash-alt"></i>
+        Limpiar todo
+      </button>
+    </div>
+
+    <!-- RESUMEN DE RUTA -->
+    <div class="route-summary" id="routeSummary" style="display: none;">
+      <div class="summary-header">
+        <i class="fas fa-chart-line"></i>
+        <span>Resumen de ruta</span>
+      </div>
+      <div class="summary-stats">
+        <div class="stat">
+          <i class="fas fa-route"></i>
+          <div>
+            <span class="stat-value" id="totalDistance">0 km</span>
+            <span class="stat-label">Distancia total</span>
+          </div>
+        </div>
+        <div class="stat">
+          <i class="fas fa-clock"></i>
+          <div>
+            <span class="stat-value" id="totalTime">0 min</span>
+            <span class="stat-label">Tiempo estimado</span>
+          </div>
+        </div>
+        <div class="stat">
+          <i class="fas fa-map-pin"></i>
+          <div>
+            <span class="stat-value" id="totalStops">0</span>
+            <span class="stat-label">Paradas</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAPA -->
+  <div id="map"></div>
+  
+  <!-- BOTÓN FLOTANTE INFO -->
+  <div class="map-info-btn" id="mapInfoBtn" onclick="toggleMapLegend()">
+    <i class="fas fa-info"></i>
+  </div>
+  
+  <!-- LEYENDA DEL MAPA -->
+  <div class="map-legend" id="mapLegend" style="display: none;">
+    <div class="legend-item">
+      <i class="fas fa-flag-checkered" style="color: #27ae60;"></i>
+      <span>Punto de inicio</span>
+    </div>
+    <div class="legend-item">
+      <i class="fas fa-map-pin" style="color: #e74c3c;"></i>
+      <span>Paradas</span>
+    </div>
+    <div class="legend-item">
+      <div class="legend-line" style="background: #3498db;"></div>
+      <span>Ruta optimizada</span>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="toast"></div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <!-- SortableJS -->
+  <script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
+  
+  <script src="script.js"></script>
+</body>
+</html>
